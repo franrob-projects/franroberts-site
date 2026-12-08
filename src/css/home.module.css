@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&display=swap');
+
+/* Home page: modern industrial layer on top of the site design system */
+.ind {
+  position: relative;
+  --steel: #8b9590;
+  --hazard: #f2b705;
+}
+
+
+.ind > * { position: relative; z-index: 1; }
+
+/* Heavy, uppercase engineering headings */
+.ind h1,
+.ind h2,
+.ind h3 {
+  font-family: 'Archivo', 'Circular Std', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+}
+.ind h1 { font-size: clamp(2rem, 3.4vw, 2.6rem); line-height: 1.08; max-width: 24ch; overflow-wrap: normal; word-break: normal; hyphens: none; }
+.ind h2 { font-size: 2.1rem; line-height: 1.05; }
+.ind h3 { font-size: 1.15rem; letter-spacing: 0.01em; }
+
+/* Hero on blueprint paper */
+.hero {
+  position: relative;
+  margin: 0 -24px;
+  padding-left: 24px;
+  padding-right: 24px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.1));
+  border-left: 1px solid rgba(64, 215, 124, 0.14);
+  border-right: 1px solid rgba(64, 215, 124, 0.14);
+}
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 0 solid var(--steel);
+}
+.hero::before { top: 18px; left: 24px; border-top-width: 2px; border-left-width: 2px; }
+.hero::after { top: 18px; right: 24px; border-top-width: 2px; border-right-width: 2px; }
+
+/* Mono eyebrow */
+.ind [class*='eyebrow'] { font-family: var(--ifm-font-family-monospace); }
+
+/* "Built for" strip */
+.strip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin: 0 0 3rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--line-strong, rgba(255,255,255,.24));
+  border-bottom: 1px solid var(--line, rgba(255,255,255,.12));
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.strip > span { color: var(--steel); }
+.strip ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin: 0; padding: 0; list-style: none; }
+.strip li { color: #eef2ef; }
+.strip li::before { content: "▪"; color: var(--ifm-color-primary); margin-right: 0.5rem; }
+
+.ind [class*='sectionHead'] { border-top: 2px solid rgba(255, 255, 255, 0.24); padding-top: 1.25rem; }
+
+/* Machined edges instead of soft rounded cards */
+.ind [class*='card'],
+.ind [class*='tcard'],
+.ind [class*='btn'],
+.ind [class*='cta'] { border-radius: 3px !important; }
+.ind [class*='btn'] { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8125rem; }
+
+@media (max-width: 996px) {
+  .ind h1 { font-size: 1.9rem; }
+  .ind h2 { font-size: 1.6rem; }
+  .hero::before, .hero::after { display: none; }
+}
+
+/* Engineering-drawing corner brackets on cards */
+.ind [class*='tcard_']::after,
+.ind [class*='screen_']::after,
+.ind [class*='cta_']::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  --b: var(--ifm-color-primary);
+  background:
+    linear-gradient(var(--b), var(--b)) top left / 12px 2px,
+    linear-gradient(var(--b), var(--b)) top left / 2px 12px,
+    linear-gradient(var(--b), var(--b)) top right / 12px 2px,
+    linear-gradient(var(--b), var(--b)) top right / 2px 12px,
+    linear-gradient(var(--b), var(--b)) bottom left / 12px 2px,
+    linear-gradient(var(--b), var(--b)) bottom left / 2px 12px,
+    linear-gradient(var(--b), var(--b)) bottom right / 12px 2px,
+    linear-gradient(var(--b), var(--b)) bottom right / 2px 12px;
+  background-repeat: no-repeat;
+}
+.ind [class*='screen_'],
+.ind [class*='cta_'] { position: relative; }
+.ind [class*='chipBtn'] { border-radius: 2px; }
+
+:global(.main-wrapper) { overflow-x: clip; }
+.hero :global(.lead) { max-width: 30rem; }
+
+.waIcon { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-top: 0.9rem; border: 1px solid rgba(255,255,255,.24); border-radius: 3px; color: #eef2ef; }
+.waIcon:hover { border-color: var(--ifm-color-primary); color: var(--ifm-color-primary); }
+.waIcon svg { width: 18px; height: 18px; }
+.wa { border-color: rgba(37, 211, 102, 0.6) !important; color: #25d366 !important; }
+.wa svg { width: 16px; height: 16px; }
